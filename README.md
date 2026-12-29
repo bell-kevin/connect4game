@@ -34,7 +34,7 @@ On a keyboard, `1` to `7` drop a disc, or use the arrow keys and `Enter`. `U` is
 
 ## Playing online
 
-1. Tap **Online**, then **Start a game and get a link**, and send the link to the other person. They can also type the game's code.
+1. Tap **Online** (against the computer it's under **New game**), then **Start a game and get a link**, and send the link to the other person. They can also type the game's code.
 2. The game starts when they open it. You're red and go first, and after that you take turns going first.
 3. Under the board you can see whether the other person is there. If a phone is locked, loses its signal or closes the page, the game waits, and both boards catch up when it's back.
 

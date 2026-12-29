@@ -190,6 +190,26 @@ test('against the computer: a full game, with a hint', async ({ page }) => {
   await expect(status(page)).toHaveText('Your turn');
 });
 
+test('online play is easy to find from a game against the computer, also with large text', async ({ page }) => {
+  await page.getByRole('button', { name: 'New game' }).click();
+  await page.getByRole('button', { name: 'Computer', exact: true }).click();
+  await page.getByRole('button', { name: 'Start', exact: true }).click();
+  await page.getByRole('button', { name: 'New game' }).click();
+  const choices = page.getByRole('group', { name: "Who's playing" });
+  for (const [width, height, text] of [[320, 568, 1], [427, 795, 1.56], [412, 915, 2], [1366, 768, 1]]) {
+    await page.setViewportSize({ width, height });
+    await page.evaluate((k) => { document.documentElement.style.fontSize = `${k * 100}%`; }, text);
+    const cut = await choices.evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      return [...el.children].filter((b) => b.scrollWidth > b.clientWidth || b.getBoundingClientRect().right > box.right).map((b) => b.textContent);
+    });
+    expect(cut, `${width}x${height} text ${text}`).toEqual([]);
+  }
+  await choices.getByRole('button', { name: 'Online' }).click();
+  await expect(page.getByRole('heading', { name: 'Play online' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Start a game and get a link' })).toBeVisible();
+});
+
 test('it opens again with no connection', async ({ page, context, browserName }) => {
   test.skip(browserName === 'webkit', "the test browser's offline switch also stops saved copies in WebKit");
   await page.evaluate(() => navigator.serviceWorker.ready);
