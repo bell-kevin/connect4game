@@ -22,6 +22,13 @@ export default defineConfig({
   projects: [
     { name: 'android', use: { ...devices['Pixel 7'], viewport: { width: 427, height: 795 }, colorScheme: 'dark' } },
     { name: 'iphone', use: { ...devices['iPhone 14'] } },
-    { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
+    {
+      name: 'desktop',
+      use: {
+        ...devices['Desktop Chrome'],
+        // Two browsers on one test machine can't look up each other's hidden address, so don't hide it.
+        launchOptions: { args: ['--disable-features=WebRtcHideLocalIpsWithMdns'] },
+      },
+    },
   ],
 });

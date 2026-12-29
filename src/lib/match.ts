@@ -13,9 +13,11 @@ export type Score = readonly [number, number];
 export interface PastGame {
   /** When the last disc was dropped, in milliseconds since 1970. */
   at: number;
-  mode: Mode;
+  mode: Mode | 'online';
   level: Level;
   names: readonly [string, string];
+  /** In an online game, which color was played on this phone. */
+  you?: Player;
   starter: Player;
   moves: readonly number[];
   winner: Player | null;
@@ -68,7 +70,9 @@ export type Action =
   | { type: 'start'; mode: Mode; level: Level; names: readonly [string, string]; starter: Player }
   | { type: 'names'; names: readonly [string, string] }
   | { type: 'resetScore' }
-  | { type: 'clearPast' };
+  | { type: 'clearPast' }
+  /** A finished online game joins the ones played here. */
+  | { type: 'file'; game: PastGame };
 
 export const statesOf = (m: Pick<Match, 'moves' | 'starter'>): GameState[] => replay(m.moves, m.starter);
 
@@ -108,7 +112,8 @@ export function shownScore(m: Match): Score {
 /** All finished games, newest first, with the one on the board included once it's over. */
 export function pastGames(m: Match): readonly PastGame[] {
   const now = finished(m);
-  return now ? [now, ...m.past].slice(0, MAX_PAST) : m.past;
+  // An online game may have ended after the one still on the board here.
+  return now ? [now, ...m.past].sort((a, b) => b.at - a.at).slice(0, MAX_PAST) : m.past;
 }
 
 /**
@@ -158,6 +163,8 @@ export function reduce(m: Match, action: Action): Match {
       return { ...m, score: { ...m.score, [m.mode]: [0, 0] }, counts: finished(m) === null };
     case 'clearPast':
       return { ...m, past: [] };
+    case 'file':
+      return { ...m, past: [action.game, ...m.past].slice(0, MAX_PAST) };
   }
 }
 
@@ -165,8 +172,9 @@ export function cleanName(name: string): string {
   return [...name.replace(/\s+/g, ' ').trim()].slice(0, MAX_NAME).join('').trim();
 }
 
-/** Names to show: what was typed, the disc's color, or You and Computer. */
-export function displayNames(m: Pick<Match, 'mode' | 'names'>): [string, string] {
+/** Names to show: what was typed, the disc's color, or You and whoever you played. */
+export function displayNames(m: Pick<PastGame, 'mode' | 'names' | 'you'>): [string, string] {
   if (m.mode === 'computer') return ['You', 'Computer'];
+  if (m.mode === 'online') return m.you === 2 ? [m.names[0] || 'Your friend', 'You'] : ['You', m.names[1] || 'Your friend'];
   return [m.names[0] || 'Red', m.names[1] || 'Yellow'];
 }

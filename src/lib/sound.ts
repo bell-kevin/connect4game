@@ -82,6 +82,8 @@ function notes(frequencies: number[], step: number): void {
 
 export const playWin = (): void => notes([523, 659, 784, 1047, 1319], 0.11);
 export const playLoss = (): void => notes([392, 330, 262], 0.16);
+/** Something happened on the other phone: they joined, or it's your turn. */
+export const playCue = (): void => notes([659, 880], 0.12);
 export const playDraw = (): void => notes([440, 440, 392], 0.16);
 
 export const canVibrate = typeof navigator !== 'undefined' && 'vibrate' in navigator;

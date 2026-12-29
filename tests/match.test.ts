@@ -71,8 +71,8 @@ test('starting over in the middle of a game counts nothing', () => {
 
 test('changing the names leaves the game and the score alone', () => {
   const m = play(run(play(FIRST_MATCH, RED_WINS), { type: 'again' }), '44');
-  const named = run(m, { type: 'names', names: ['Kevin', ' Andrea '] });
-  assert.deepEqual(named, { ...m, names: ['Kevin', 'Andrea'] });
+  const named = run(m, { type: 'names', names: ['Kevin', ' Robin '] });
+  assert.deepEqual(named, { ...m, names: ['Kevin', 'Robin'] });
 });
 
 test('each way of playing has its own score', () => {

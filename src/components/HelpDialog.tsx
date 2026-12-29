@@ -29,6 +29,7 @@ export function HelpDialog({ onClose }: { onClose: () => void }) {
         <li><strong>Slipped?</strong> Undo takes the last disc back.</li>
         <li><strong>Next game:</strong> whoever went second goes first.</li>
         <li><strong>Draw:</strong> the board is full and nobody has four.</li>
+        <li><strong>Apart from each other?</strong> Tap Online and send the link. You each play on your own phone or computer.</li>
       </ul>
       <p className="note keys">
         On a keyboard: <kbd>1</kbd> to <kbd>7</kbd> drop a disc, or use the arrow keys and <kbd>Enter</kbd>. <kbd>U</kbd> undo, <kbd>R</kbd> redo, <kbd>N</kbd> new game.

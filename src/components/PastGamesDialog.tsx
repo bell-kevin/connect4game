@@ -12,6 +12,7 @@ const levelName = (game: PastGame) => LEVELS.find((l) => l.level === game.level)
 export function resultText(game: PastGame): string {
   if (game.winner === null) return 'Draw';
   if (game.mode === 'computer') return game.winner === 1 ? 'You won' : 'The computer won';
+  if (game.mode === 'online' && game.winner === (game.you ?? 1)) return 'You won';
   return `${displayNames(game)[game.winner - 1]} won`;
 }
 
@@ -19,6 +20,7 @@ function aboutText(game: PastGame): string {
   const [red, yellow] = displayNames(game);
   const who =
     game.mode === 'computer' ? `Computer on ${levelName(game)}`
+    : game.mode === 'online' ? `Online against ${game.you === 2 ? red : yellow}`
     : game.winner === null ? `${red} and ${yellow}`
     : `Against ${game.winner === 1 ? yellow : red}`;
   return `${who}, ${game.moves.length} discs`;

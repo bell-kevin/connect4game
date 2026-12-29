@@ -2,7 +2,7 @@
   "name": "connect4game",
   "private": true,
   "version": "2.0.0",
-  "description": "Connect 4 for two people on one phone, or against the computer.",
+  "description": "Connect 4 for two people on one phone or online, or against the computer.",
   "homepage": "https://bell-kevin.github.io/connect4game/",
   "license": "AGPL-3.0-or-later",
   "type": "module",
@@ -19,6 +19,8 @@
     "test:browser": "playwright test"
   },
   "dependencies": {
+    "@noble/secp256k1": "^3.3.0",
+    "peerjs": "^1.5.5",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
