@@ -73,9 +73,10 @@ interface Props {
   onClose: () => void;
   onStart: (choice: NewGame) => void;
   onResetScore: () => void;
+  onOnline: () => void;
 }
 
-export function NewGameDialog({ match, unfinished, onClose, onStart, onResetScore }: Props) {
+export function NewGameDialog({ match, unfinished, onClose, onStart, onResetScore, onOnline }: Props) {
   const [mode, setMode] = useState<Mode>(match.mode);
   const [level, setLevel] = useState<Level>(match.level);
   const [names, setNames] = useState<Names>([match.names[0], match.names[1]]);
@@ -91,9 +92,10 @@ export function NewGameDialog({ match, unfinished, onClose, onStart, onResetScor
   return (
     <Dialog title="New game" onClose={onClose}>
       <form onSubmit={submit}>
-        <div className="segmented" role="group" aria-label="Who's playing">
+        <div className="segmented wraps" role="group" aria-label="Who's playing">
           <button type="button" aria-pressed={mode === 'two'} onClick={() => setMode('two')}>Two players</button>
           <button type="button" aria-pressed={mode === 'computer'} onClick={() => setMode('computer')}>Computer</button>
+          <button type="button" onClick={onOnline}>Online</button>
         </div>
 
         {mode === 'two' ? (

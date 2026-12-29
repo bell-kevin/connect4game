@@ -52,7 +52,7 @@ function pastGame(v: unknown): PastGame | null {
   if (!end.over) return null;
   return {
     at: whole(v.at, 0, 8.64e15, 0),
-    mode: mode(v.mode),
+    ...(v.mode === 'online' ? { mode: 'online', you: player(v.you, 1) } : { mode: mode(v.mode) }),
     level: level(v.level),
     names: names(v.names),
     starter,

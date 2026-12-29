@@ -1,7 +1,7 @@
 {
   "name": "Connect 4",
   "short_name": "Connect 4",
-  "description": "Connect 4 for two people on one phone, or against the computer.",
+  "description": "Connect 4 for two people on one phone or online, or against the computer.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

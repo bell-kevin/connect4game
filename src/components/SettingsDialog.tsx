@@ -34,7 +34,7 @@ export function SettingsDialog({ settings, onChange, onClose }: Props) {
         </div>
       </fieldset>
       <p className="note">
-        Free and open source, with no ads and no tracking. Your games stay on this device.{' '}
+        Free and open source, with no ads and no tracking. Your games stay on this device, except that an online game is also on the other player's.{' '}
         <a href="https://github.com/bell-kevin/connect4game" target="_blank" rel="noreferrer">See the code</a>
       </p>
     </Dialog>
