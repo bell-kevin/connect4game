@@ -73,9 +73,10 @@ interface Props {
   onClose: () => void;
   onStart: (choice: NewGame) => void;
   onResetScore: () => void;
+  onOnline: () => void;
 }
 
-export function NewGameDialog({ match, unfinished, onClose, onStart, onResetScore }: Props) {
+export function NewGameDialog({ match, unfinished, onClose, onStart, onResetScore, onOnline }: Props) {
   const [mode, setMode] = useState<Mode>(match.mode);
   const [level, setLevel] = useState<Level>(match.level);
   const [names, setNames] = useState<Names>([match.names[0], match.names[1]]);
@@ -126,6 +127,7 @@ export function NewGameDialog({ match, unfinished, onClose, onStart, onResetScor
         {mode === match.mode && <ScoreLine match={match} onReset={onResetScore} />}
         <button type="submit" className="button primary wide">Start</button>
         {unfinished && <p className="note">The game on the board now won't count.</p>}
+        <button type="button" className="link-button centered" onClick={onOnline}>Play online, each on your own phone</button>
       </form>
     </Dialog>
   );
