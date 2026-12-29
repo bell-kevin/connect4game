@@ -92,9 +92,10 @@ export function NewGameDialog({ match, unfinished, onClose, onStart, onResetScor
   return (
     <Dialog title="New game" onClose={onClose}>
       <form onSubmit={submit}>
-        <div className="segmented" role="group" aria-label="Who's playing">
+        <div className="segmented wraps" role="group" aria-label="Who's playing">
           <button type="button" aria-pressed={mode === 'two'} onClick={() => setMode('two')}>Two players</button>
           <button type="button" aria-pressed={mode === 'computer'} onClick={() => setMode('computer')}>Computer</button>
+          <button type="button" onClick={onOnline}>Online</button>
         </div>
 
         {mode === 'two' ? (
@@ -127,7 +128,6 @@ export function NewGameDialog({ match, unfinished, onClose, onStart, onResetScor
         {mode === match.mode && <ScoreLine match={match} onReset={onResetScore} />}
         <button type="submit" className="button primary wide">Start</button>
         {unfinished && <p className="note">The game on the board now won't count.</p>}
-        <button type="button" className="link-button centered" onClick={onOnline}>Play online, each on your own phone</button>
       </form>
     </Dialog>
   );

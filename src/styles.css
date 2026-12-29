@@ -402,6 +402,9 @@ a { color: var(--accent); }
   border: 0; border-radius: 12px; background: transparent; font-weight: 650; color: var(--text-2);
 }
 .segmented .disc-icon { width: 22px; height: 22px; }
+/* With large text, choices that don't fit side by side go onto a second row. */
+.segmented.wraps { flex-wrap: wrap; }
+.segmented.wraps button { flex: 1 1 auto; padding: 4px 10px; }
 .segmented button[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); }
 .clip { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -432,7 +435,6 @@ a { color: var(--accent); }
 .button-row .button { flex: 1 1 auto; }
 .dialog-body > .button.soft.wide { margin-top: 14px; }
 .link-button { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--accent); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
-.link-button.centered { display: block; margin: 6px auto -8px; }
 .link-button.danger { color: var(--danger); display: block; margin: 8px auto 0; }
 .score-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; margin: -6px 0 8px; }
 
